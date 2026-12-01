@@ -10,8 +10,8 @@ jobs:
   test:
     env:
      MONGODB_CLUSTER_ADDRESS: cluster0.meo3l2n.mongodb.net
-     MONGODB_USERNAME: stackandscale2311_db_user
-     MONGODB_PASSWORD: VgJ3kf9twenNLiQi
+     MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
+     MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
      PORT: 8080
     environment: testing
     runs-on: ubuntu-latest
