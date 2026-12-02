@@ -8,7 +8,8 @@ const dbName = process.env.MONGODB_DB_NAME;
 console.log('Username present:', !!dbUser);
 console.log('Password present:', !!dbPassword);
 
-const uri = `mongodb+srv://${dbUser}:${dbPassword}@${clusterAddress}/?retryWrites=true&w=majority&authSource=admin`;
+// const uri = `mongodb+srv://${dbUser}:${dbPassword}@${clusterAddress}/?retryWrites=true&w=majority&authSource=admin`;
+const uri = `mongodb+srv://${encodeURIComponent(dbUser)}:${encodeURIComponent(dbPassword)}@${clusterAddress}/?retryWrites=true&w=majority&authSource=admin`;
 const client = new MongoClient(uri);
 
 console.log('Trying to connect to db');
