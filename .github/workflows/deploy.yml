@@ -31,6 +31,16 @@ jobs:
          echo "CLUSTER: $MONGODB_CLUSTER_ADDRESS"
          echo "USERNAME SET: ${MONGODB_USERNAME:+YES}"
          echo "PASSWORD SET: ${MONGODB_PASSWORD:+YES}"
+      - name: Verify MongoDB credentials
+        run: |
+         if [ "$MONGODB_USERNAME" = "stackandscale2311_db_user" ]; then
+          echo "Username matches: YES"
+         else
+          echo "Username matches: NO"
+         fi
+
+         echo "Password is present: ${MONGODB_PASSWORD:+YES}"
+         echo "Cluster: $MONGODB_CLUSTER_ADDRESS"
       - name: Run server
         run: npm start & npx wait-on http://127.0.0.1:$PORT
       - name: Run tests
